@@ -1,4 +1,4 @@
-/// Main FuelLog page and local-data coordinator.
+/// Main FuelHogLog page and local-data coordinator.
 /// Handles the carousel, fuel entry persistence, import/export, backup, and app actions.
 part of '../app.dart';
 
@@ -16,7 +16,7 @@ List<FuelEntry> parseFuelCsv(String source) {
       !header[1].trim().startsWith('Odometer (') ||
       !header[2].trim().startsWith('Price per ') ||
       !header[3].trim().startsWith('Amount (')) {
-    throw const FormatException('This is not a FuelLog CSV file.');
+    throw const FormatException('This is not a FuelHogLog CSV file.');
   }
 
   final importedAt = DateTime.now();
@@ -339,7 +339,7 @@ class _HomePageState extends State<HomePage> {
     FlutterError.reportError(FlutterErrorDetails(
       exception: error,
       stack: stackTrace,
-      library: 'FuelLog save sound',
+      library: 'FuelHogLog save sound',
     ));
   }
 
@@ -370,7 +370,7 @@ class _HomePageState extends State<HomePage> {
       FlutterError.reportError(FlutterErrorDetails(
         exception: error,
         stack: stackTrace,
-        library: 'FuelLog mute preference',
+        library: 'FuelHogLog mute preference',
       ));
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -420,7 +420,7 @@ class _HomePageState extends State<HomePage> {
         FlutterErrorDetails(
           exception: error,
           stack: stackTrace,
-          library: 'FuelLog local data loading',
+          library: 'FuelHogLog local data loading',
         ),
       );
       setState(() => _loadError = error.toString());
@@ -474,7 +474,7 @@ class _HomePageState extends State<HomePage> {
       FlutterError.reportError(FlutterErrorDetails(
         exception: error,
         stack: stackTrace,
-        library: 'FuelLog lunch inclusion',
+        library: 'FuelHogLog lunch inclusion',
       ));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -814,14 +814,11 @@ class _HomePageState extends State<HomePage> {
             ? Colors.white
             : Colors.black;
     final narrowAppBar = MediaQuery.sizeOf(context).width < 480;
-    final appBarTitle = Text(
-      MediaQuery.sizeOf(context).width < 400 &&
-              widget.settingsPageBuilder != null
-          ? 'FuelLog'
-          : 'Fuel Fill-ups Log',
+    const appBarTitle = Text(
+      'FuelHogLog',
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
     );
     return Scaffold(
       backgroundColor: _loaded ? null : Colors.white,
@@ -949,7 +946,7 @@ class _HomePageState extends State<HomePage> {
                       preferredSize: Size.fromHeight(
                         MediaQuery.textScalerOf(context).scale(18) + 10,
                       ),
-                      child: Center(child: appBarTitle),
+                      child: const Center(child: appBarTitle),
                     )
                   : null,
               actions: [
@@ -1356,8 +1353,8 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
           fileNameOverrides: [export.name],
-          subject: 'FuelLog CSV backup',
-          text: 'Choose Google Drive to save a backup of your FuelLog data.',
+          subject: 'FuelHogLog CSV backup',
+          text: 'Choose Google Drive to save a backup of your FuelHogLog data.',
         ),
       );
     } catch (error) {

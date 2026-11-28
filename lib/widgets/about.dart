@@ -53,7 +53,7 @@ class _AboutSheetState extends State<AboutSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'About Fuel Log',
+                    'About FuelHogLog',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),

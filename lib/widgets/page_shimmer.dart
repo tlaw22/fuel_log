@@ -1,5 +1,5 @@
 /// Page transition and loading reveal animations.
-/// Staggers reveal effects and provides the FuelLog page shimmer presentation.
+/// Staggers reveal effects and provides the FuelHogLog page shimmer presentation.
 part of '../app.dart';
 
 class _StaggeredPage extends StatefulWidget {

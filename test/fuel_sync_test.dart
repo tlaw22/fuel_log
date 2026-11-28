@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -196,7 +197,7 @@ void main() {
       (false, 'classic'),
       (false, 'sage'),
       (false, 'rose'),
-      (false, 'summerSunset'),
+      (false, 'turquoiseHarmony'),
     ]) {
       SharedPreferences.setMockInitialValues({
         'fuel_theme_is_dark_v1': isDark,
@@ -221,12 +222,16 @@ void main() {
           greaterThanOrEqualTo(tester.getTopRight(find.byTooltip('App menu')).dx));
       expect(tester.getTopRight(total).dx,
           lessThanOrEqualTo(tester.getTopLeft(find.byTooltip('Settings')).dx));
-      expect(tester.getSize(find.text('FuelLog')).width, greaterThan(40));
+      expect(tester.getSize(find.text('FuelHogLog')).width, greaterThan(40));
+      expect(tester.renderObject<RenderParagraph>(find.text('FuelHogLog'))
+          .didExceedMaxLines, isFalse);
+      expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+          'FuelHogLog');
       expect(tester.takeException(), isNull);
     }
     tester.view.physicalSize = const Size(480, 800);
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.text('Fuel Fill-ups Log')).width, greaterThan(80));
+    expect(tester.getSize(find.text('FuelHogLog')).width, greaterThan(80));
     expect(tester.takeException(), isNull);
   });
 
@@ -247,7 +252,7 @@ void main() {
     final settings = find.byTooltip('Settings');
     final toggle = find.byTooltip('Switch to light theme');
     expect(tester.getTopLeft(settings).dx, lessThan(tester.getTopLeft(toggle).dx));
-    expect(find.text('FuelLog'), findsOneWidget);
+    expect(find.text('FuelHogLog'), findsOneWidget);
     await tester.tap(settings);
     await tester.pumpAndSettle();
     expect(find.text('Appearance'), findsOneWidget);
@@ -469,7 +474,7 @@ void main() {
       (true, ThemePalette.coastalBlues),
       (false, ThemePalette.sage),
       (false, ThemePalette.rose),
-      (false, ThemePalette.summerSunset),
+      (false, ThemePalette.turquoiseHarmony),
     ]) {
       final theme = buildTheme(isDark: isDark, palette: palette);
       final scheme = theme.colorScheme;
@@ -477,6 +482,7 @@ void main() {
         (scheme.onSurface, scheme.surface),
         (scheme.onSurface, scheme.surfaceContainerHighest),
         (scheme.onPrimary, scheme.primary),
+        (scheme.onSecondary, scheme.secondary),
         (scheme.onPrimaryContainer, scheme.primaryContainer),
         (theme.appBarTheme.foregroundColor!, theme.appBarTheme.backgroundColor!),
         (theme.snackBarTheme.contentTextStyle!.color!,
@@ -518,16 +524,16 @@ void main() {
     expect(background(), const Color(0xFF012A4A));
     await tester.tap(find.byTooltip('Switch to light theme'));
     await tester.pumpAndSettle();
-    await selectPalette('Summer Sunset');
-    expect(background(), const Color(0xFFFBF8CC));
+    await selectPalette('Turquoise Harmony');
+    expect(background(), const Color(0xFFF0F3BD));
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('fuel_dark_palette_v1'), 'coastalBlues');
-    expect(prefs.getString('fuel_light_palette_v1'), 'summerSunset');
+    expect(prefs.getString('fuel_light_palette_v1'), 'turquoiseHarmony');
 
     await tester.pumpWidget(const FuelLogApp(key: ValueKey('new-palettes')));
     await _pumpStartupToCompletion(tester);
-    expect(background(), const Color(0xFFFBF8CC));
+    expect(background(), const Color(0xFFF0F3BD));
     await tester.tap(find.byTooltip('Switch to dark theme'));
     await tester.pumpAndSettle();
     expect(background(), const Color(0xFF012A4A));
@@ -536,7 +542,30 @@ void main() {
     expect(find.text('Coastal Blues'), findsOneWidget);
     await tester.tap(find.text('Dark mode'));
     await tester.pumpAndSettle();
-    expect(find.text('Summer Sunset'), findsOneWidget);
+    expect(find.text('Turquoise Harmony'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Summer Sunset selections restore as Turquoise Harmony',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'fuel_theme_is_dark_v1': false,
+      'fuel_light_palette_v1': 'summerSunset',
+      'fuel_bubbles_enabled_v1': false,
+    });
+    await tester.pumpWidget(const FuelLogApp());
+    await _pumpStartupToCompletion(tester);
+
+    final theme = tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
+    expect(theme.scaffoldBackgroundColor, const Color(0xFFF0F3BD));
+    expect(theme.colorScheme.primary, const Color(0xFF05668D));
+    expect(theme.colorScheme.secondary, const Color(0xFF028090));
+    expect(theme.colorScheme.primaryContainer, const Color(0xFF00A896));
+    expect(theme.appBarTheme.backgroundColor, const Color(0xFF02C39A));
+    await tester.tap(find.byTooltip('Choose color palette'));
+    await tester.pumpAndSettle();
+    expect(find.text('Turquoise Harmony'), findsOneWidget);
+    expect(find.text('Summer Sunset'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1271,7 +1300,7 @@ void main() {
       (false, ThemePalette.classic),
       (false, ThemePalette.sage),
       (false, ThemePalette.rose),
-      (false, ThemePalette.summerSunset),
+      (false, ThemePalette.turquoiseHarmony),
     ]) {
       SharedPreferences.setMockInitialValues({});
       final theme = buildTheme(isDark: isDark, palette: palette);
@@ -1496,7 +1525,7 @@ void main() {
     await tester.tap(find.text('About'));
     await tester.pumpAndSettle();
 
-    expect(find.text('About Fuel Log'), findsOneWidget);
+    expect(find.text('About FuelHogLog'), findsOneWidget);
     expect(find.text('View project on GitHub'), findsOneWidget);
     expect(find.text('https://github.com/tlaw22/fuel_log'), findsOneWidget);
     final projectUrl = find.text('https://github.com/tlaw22/fuel_log');
@@ -1525,7 +1554,7 @@ void main() {
     final spans = readmeText.textSpan!.children!;
     final heading = spans.first as TextSpan;
     final body = spans.last as TextSpan;
-    expect(heading.text!.trimRight(), '# Fuel Log');
+    expect(heading.text!.trimRight(), '# FuelHogLog');
     expect(heading.style?.fontFamily, 'Pacifico');
     expect(body.text!.replaceAll('\r\n', '\n'),
         startsWith('\n\nA Flutter app for tracking fuel fill-ups'));
@@ -1572,7 +1601,7 @@ void main() {
       expect(find.text('Donation page coming soon.'), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('About Fuel Log'), findsOneWidget);
+      expect(find.text('About FuelHogLog'), findsOneWidget);
       await tester.tap(github);
       await tester.pump();
       expect(launch?.arguments['url'], 'https://github.com/tlaw22/fuel_log');
@@ -2403,7 +2432,7 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final saved = jsonDecode(prefs.getString('fuel_reports_v1')!) as List;
     expect(saved, hasLength(1));
-    expect(saved.single['contents'], contains('Fuel Log Report'));
+    expect(saved.single['contents'], contains('FuelHogLog Report'));
     expect(saved.single['contents'], contains('Fill-ups: 1'));
     expect(saved.single['contents'], isNot(contains('Total spending logged:')));
     expect(

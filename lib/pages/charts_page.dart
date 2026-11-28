@@ -132,7 +132,7 @@ class _ChartsPageState extends State<ChartsPage>
     FlutterError.reportError(FlutterErrorDetails(
       exception: error,
       stack: stack,
-      library: 'FuelLog custom chart',
+      library: 'FuelHogLog custom chart',
     ));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(

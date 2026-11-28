@@ -80,7 +80,7 @@ class _ReportsPageState extends State<ReportsPage> {
         FlutterErrorDetails(
           exception: error,
           stack: stackTrace,
-          library: 'FuelLog saved reports',
+          library: 'FuelHogLog saved reports',
         ),
       );
       if (!mounted) return;
@@ -105,7 +105,7 @@ class _ReportsPageState extends State<ReportsPage> {
     final months = entriesByMonth.keys.toList()
       ..sort((first, second) => second.compareTo(first));
     final lines = <String>[
-      'Fuel Log Report',
+      'FuelHogLog Report',
       'Generated: ${DateFormat.yMMMd().add_jm().format(generatedAt)}',
       '',
       'Fill-ups: ${totals.fills}',
@@ -266,7 +266,7 @@ class _ReportsPageState extends State<ReportsPage> {
         final mailto = Uri(
           scheme: 'mailto',
           queryParameters: {
-            'subject': 'Fuel Log Report',
+            'subject': 'FuelHogLog Report',
             'body': report.contents,
           },
         );
@@ -287,8 +287,8 @@ class _ReportsPageState extends State<ReportsPage> {
               ),
             ],
             fileNameOverrides: [report.fileName],
-            subject: 'Fuel Log Report',
-            text: 'Fuel Log report attached.',
+            subject: 'FuelHogLog Report',
+            text: 'FuelHogLog report attached.',
           ),
         );
       }

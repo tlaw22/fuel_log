@@ -1,7 +1,11 @@
-# Fuel Log
+# FuelHogLog
 
 A Flutter app for tracking fuel fill-ups, spending, totals, and fuel efficiency
 on Android and Windows.
+
+FuelHogLog was previously named FuelLog. Existing app identifiers and storage
+locations remain compatible; desktop preferences are copied from the old
+location when necessary.
 
 Demo of app available:
 
@@ -65,7 +69,8 @@ lunch. If lunch data cannot be loaded, the combined total is unavailable.
 
 The AppBar theme icon switches between dark and light modes. The palette icon
 offers four choices for the active mode, including Coastal Blues in dark mode
-and Summer Sunset in light mode. The Settings page also provides both controls.
+and Turquoise Harmony in light mode. The Settings page also provides both controls.
+Existing Summer Sunset selections switch to Turquoise Harmony.
 The mode and each mode's selected palette are saved locally and restored the
 next time the app starts.
 Settings also adjusts app text from 80% to 200% of the device text size in
@@ -88,13 +93,13 @@ confirmation before permanently deleting the selected photo.
 Pump-photo capture and the saved gallery remain available on Android. Windows
 and Web show an **Android Only Feature** notice on the Photos page. Other
 desktop and iOS photo browsing behavior remains unchanged; selected external
-images are viewed for the current session and are not copied into FuelLog.
+images are viewed for the current session and are not copied into FuelHogLog.
 
 ## CSV data
 
 The menu in the left side of the AppBar provides:
 
-- **Load CSV** - Pick a FuelLog CSV file and replace the current fill-up data
+- **Load CSV** - Pick a FuelHogLog CSV file and replace the current fill-up data
   after confirmation.
 - **Save CSV** - Export the chronological fuel log to a CSV file.
 - **Share CSV backup** - Open the Android share dialog, or save a CSV backup
@@ -160,7 +165,7 @@ the app shows a snackbar; the saved entry remains available.
 ## Bluetooth file sharing (Android)
 
 Pair both Android phones with each other in Android Bluetooth settings. Open
-**Bluetooth Share** in FuelLog on both phones and select the other phone from
+**Bluetooth Share** in FuelHogLog on both phones and select the other phone from
 the paired-phone list. The red status button confirms the selected pairing.
 
 Open **Begin Bluetooth File Sharing** on both phones. Choose **Receiver** on one
@@ -174,10 +179,10 @@ export or share a CSV backup.
 <<<<<<< HEAD
 ## Install the web app
 
-On phones, Chrome, Edge, and Safari can show an invitation to install FuelLog.
+On phones, Chrome, Edge, and Safari can show an invitation to install FuelHogLog.
 Use the browser's install prompt when available, or follow the Add to Home
 Screen instructions. The invitation can be dismissed for the browser session
-and does not appear when FuelLog is running as an installed app. Installation
+and does not appear when FuelHogLog is running as an installed app. Installation
 requires HTTPS or localhost.
 
 Saved data may not carry over to the installed app. Export a CSV backup first;
@@ -185,7 +190,8 @@ CSV backups do not include all app data.
 
 ## App icons
 
-The launcher icons are generated from `lib/img/app-icon.jpg` with
+The launcher icons use a centered square crop of `lib/img/app-icon.jpg`. To
+regenerate them, run `dart run tool/prepare_launcher_icon.dart`, then
 `dart run flutter_launcher_icons`. Linux bundles the generated 512-pixel web
 icon for its window; desktop launcher integration depends on the Linux package
 and desktop environment.

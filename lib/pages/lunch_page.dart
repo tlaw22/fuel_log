@@ -172,7 +172,7 @@ List<_LunchEntry> _parseLunchCsv(String csv) {
       rows.first[0].replaceFirst('\uFEFF', '').trim() != 'Date' ||
       rows.first[1].trim() != 'Restaurant' ||
       rows.first[2].trim() != 'Price') {
-    throw const FormatException('This is not a FuelLog lunch CSV file.');
+    throw const FormatException('This is not a FuelHogLog lunch CSV file.');
   }
   final entries = <_LunchEntry>[];
   for (var index = 1; index < rows.length; index++) {
@@ -561,7 +561,7 @@ class _LunchPageState extends State<LunchPage> {
       FlutterError.reportError(FlutterErrorDetails(
         exception: error,
         stack: stackTrace,
-        library: 'FuelLog lunch chart',
+        library: 'FuelHogLog lunch chart',
       ));
       if (mounted) _showError('Could not save lunch chart selection: $error');
     }));

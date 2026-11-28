@@ -1,5 +1,5 @@
 // Android Bluetooth data-sharing page.
-// Lists paired devices and sends or receives complete FuelLog snapshots.
+// Lists paired devices and sends or receives complete FuelHogLog snapshots.
 import 'dart:async';
 import 'dart:convert';
 
@@ -168,7 +168,7 @@ class _BtSharePageState extends State<BtSharePage> {
         children: [
           const Text(
             'Pair both phones in Android Bluetooth settings, then select the '
-            'other phone below. FuelLog only transfers your log after you '
+            'other phone below. FuelHogLog only transfers your log after you '
             'choose a role and begin sharing.',
           ),
           const SizedBox(height: 12),
@@ -297,7 +297,7 @@ class _PairingGuideDialogState extends State<_PairingGuideDialog> {
     (
       title: 'Choose the paired phone',
       description:
-          'Return to FuelLog. Select the other phone from Paired phones on '
+          'Return to FuelHogLog. Select the other phone from Paired phones on '
               'both devices. The red indicator confirms the selected pairing.',
       icon: Icons.phone_android,
     ),

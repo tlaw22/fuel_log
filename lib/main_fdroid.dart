@@ -1,13 +1,12 @@
 // Application entry point for the F-Droid build.
-// Starts FuelLog with Bluetooth sharing disabled to avoid unavailable dependencies.
-import 'package:flutter/material.dart';
-
+// Starts FuelHogLog with Bluetooth sharing disabled to avoid unavailable dependencies.
 import 'app.dart';
 import 'pages/btshare.dart';
+import 'startup.dart';
 
 /// Starts the F-Droid build with Bluetooth sharing controls disabled.
-void main() {
-  runApp(
+Future<void> main() async {
+  await startFuelHogLog(
     FuelLogApp(
       bluetoothShareEnabled: false,
       bluetoothSharePageBuilder: (snapshot, onSnapshotReceived) => BtSharePage(

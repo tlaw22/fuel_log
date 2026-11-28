@@ -18,7 +18,7 @@
         android:name="android.hardware.bluetooth"
         android:required="false" />
     <application
-        android:label="FuelLog"
+        android:label="FuelHogLog"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -80,7 +80,7 @@ class _LunchEntryFormState extends State<_LunchEntryForm> {
         FlutterError.reportError(FlutterErrorDetails(
           exception: error,
           stack: stackTrace,
-          library: 'FuelLog lunch entry',
+          library: 'FuelHogLog lunch entry',
         ));
       }
     } finally {

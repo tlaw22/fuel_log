@@ -1,16 +1,15 @@
 // Application entry point for the standard build.
-// Starts FuelLog with the native Bluetooth sharing page enabled.
-import 'package:flutter/material.dart';
-
+// Starts FuelHogLog with the native Bluetooth sharing page enabled.
 import 'app.dart';
 import 'pages/btshare.dart';
+import 'startup.dart';
 
 export 'app.dart';
 export 'pages/btshare.dart';
 
-/// Starts the full Fuel Log application with Bluetooth sharing enabled.
-void main() {
-  runApp(
+/// Starts the full FuelHogLog application with Bluetooth sharing enabled.
+Future<void> main() async {
+  await startFuelHogLog(
     FuelLogApp(
       bluetoothSharePageBuilder: (snapshot, onSnapshotReceived) => BtSharePage(
         snapshot: snapshot,

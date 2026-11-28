@@ -24,7 +24,7 @@ enum ThemePalette {
   coastalBlues,
   sage,
   rose,
-  summerSunset,
+  turquoiseHarmony,
 }
 
 List<ThemePalette> _palettesFor(bool isDark) => isDark
@@ -38,7 +38,7 @@ List<ThemePalette> _palettesFor(bool isDark) => isDark
         ThemePalette.classic,
         ThemePalette.sage,
         ThemePalette.rose,
-        ThemePalette.summerSunset,
+        ThemePalette.turquoiseHarmony,
       ];
 
 String _paletteName(ThemePalette palette, bool isDark) => switch (palette) {
@@ -48,7 +48,7 @@ String _paletteName(ThemePalette palette, bool isDark) => switch (palette) {
       ThemePalette.coastalBlues => 'Coastal Blues',
       ThemePalette.sage => 'Sage',
       ThemePalette.rose => 'Rose',
-      ThemePalette.summerSunset => 'Summer Sunset',
+      ThemePalette.turquoiseHarmony => 'Turquoise Harmony',
     };
 
 class _PaletteColors {
@@ -56,6 +56,7 @@ class _PaletteColors {
   final Color surface;
   final Color container;
   final Color accent;
+  final Color? secondary;
   final Color foreground;
   final Color onAccent;
   final Color appBar;
@@ -65,6 +66,7 @@ class _PaletteColors {
     required this.surface,
     required this.container,
     required this.accent,
+    this.secondary,
     required this.foreground,
     required this.onAccent,
     required this.appBar,
@@ -118,14 +120,15 @@ const _paletteColors = <ThemePalette, _PaletteColors>{
     onAccent: Colors.white,
     appBar: Color(0xFFEDAFB8),
   ),
-  ThemePalette.summerSunset: _PaletteColors(
-    background: Color(0xFFFBF8CC),
-    surface: Color(0xFFFDE4CF),
-    container: Color(0xFFFFCFD2),
-    accent: Color(0xFF40334A),
-    foreground: Color(0xFF302A38),
-    onAccent: Color(0xFFFBF8CC),
-    appBar: Color(0xFFF1C0E8),
+  ThemePalette.turquoiseHarmony: _PaletteColors(
+    background: Color(0xFFF0F3BD),
+    surface: Color(0xFFFBFCE5),
+    container: Color(0xFF00A896),
+    accent: Color(0xFF05668D),
+    secondary: Color(0xFF028090),
+    foreground: Color(0xFF00313A),
+    onAccent: Colors.white,
+    appBar: Color(0xFF02C39A),
   ),
 };
 
@@ -137,7 +140,7 @@ ColorScheme _buildPaletteScheme(_PaletteColors palette, bool isDark) {
     onPrimary: palette.onAccent,
     primaryContainer: palette.container,
     onPrimaryContainer: palette.foreground,
-    secondary: palette.accent,
+    secondary: palette.secondary ?? palette.accent,
     onSecondary: palette.onAccent,
     secondaryContainer: palette.container,
     onSecondaryContainer: palette.foreground,
@@ -409,6 +412,9 @@ mixin _ThemeSettings on State<FuelLogApp> {
       final stored =
           prefs.getString(isDark ? _darkPaletteKey : _lightPaletteKey);
       if (stored == null) return ThemePalette.classic;
+      if (!isDark && stored == 'summerSunset') {
+        return ThemePalette.turquoiseHarmony;
+      }
       for (final palette in _palettesFor(isDark)) {
         if (palette.name == stored) return palette;
       }
@@ -542,7 +548,7 @@ mixin _ThemeSettings on State<FuelLogApp> {
       FlutterErrorDetails(
         exception: error,
         stack: stackTrace,
-        library: 'FuelLog $preference preference',
+        library: 'FuelHogLog $preference preference',
       ),
     );
     _scaffoldMessengerKey.currentState?.showSnackBar(

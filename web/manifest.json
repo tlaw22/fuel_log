@@ -1,6 +1,6 @@
 {
-    "name": "FuelLog",
-    "short_name": "FuelLog",
+    "name": "FuelHogLog",
+    "short_name": "FuelHogLog",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

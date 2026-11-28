@@ -101,7 +101,7 @@ void RegisterAppIdentity() {
   if (status != ERROR_SUCCESS) {
     throw winrt::hresult_error(HRESULT_FROM_WIN32(status));
   }
-  const wchar_t name[] = L"FuelLog";
+  const wchar_t name[] = L"FuelHogLog";
   status = RegSetValueExW(key, L"DisplayName", 0, REG_SZ,
                           reinterpret_cast<const BYTE*>(name), sizeof(name));
   RegCloseKey(key);

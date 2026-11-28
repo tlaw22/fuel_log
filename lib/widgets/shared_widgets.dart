@@ -1,5 +1,5 @@
 /// Shared loading, empty-state, statistics, and reveal widgets.
-/// Provides reusable presentation components used across FuelLog pages.
+/// Provides reusable presentation components used across FuelHogLog pages.
 part of '../app.dart';
 
 // ======================= Widgets =======================

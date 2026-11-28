@@ -367,7 +367,7 @@ class MainActivity : FlutterActivity() {
                 requireBondedDevice(expectedAddress)
                 val server = requireBluetoothAdapter()
                     .listenUsingRfcommWithServiceRecord(
-                        "FuelLog",
+                        "FuelHogLog",
                         bluetoothServiceUuid,
                     )
                 serverSocket = server

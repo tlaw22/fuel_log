@@ -1,4 +1,4 @@
-// Application shell and core data model for FuelLog.
+// Application shell and core data model for FuelHogLog.
 // Defines startup configuration, themes, units, fuel and sync models, and shared formatting.
 import 'dart:async';
 import 'dart:convert';
@@ -111,7 +111,7 @@ class _FuelLogAppState extends State<FuelLogApp> with _ThemeSettings {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'FuelLog',
+      title: 'FuelHogLog',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _scaffoldMessengerKey,
       theme: buildTheme(isDark: _isDarkTheme, palette: _currentPalette),

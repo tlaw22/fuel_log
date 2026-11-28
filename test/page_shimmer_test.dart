@@ -223,7 +223,7 @@ void main() {
       (false, ThemePalette.classic),
       (false, ThemePalette.sage),
       (false, ThemePalette.rose),
-      (false, ThemePalette.summerSunset),
+      (false, ThemePalette.turquoiseHarmony),
     ]) {
       SharedPreferences.setMockInitialValues({});
       await _start(tester, theme: buildTheme(isDark: isDark, palette: palette));
